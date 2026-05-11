@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVIN98 | Oficjalna Strona</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+body::before{
+content:'';
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top left,#ff005050 0%,transparent 30%),
+radial-gradient(circle at bottom right,#00f2ea40 0%,transparent 30%);
+z-index:-2;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:22px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.65);
+backdrop-filter:blur(12px);
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+font-size:32px;
+font-weight:800;
+background:linear-gradient(90deg,#ff0050,#00f2ea);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:0.25s;
+}
+
+nav a:hover{
+color:#00f2ea;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:120px 20px 60px;
+position:relative;
+}
+
+.hero-content{
+max-width:1000px;
+z-index:2;
+}
+
+.live{
+display:inline-block;
+background:#ff003c;
+padding:12px 28px;
+border-radius:999px;
+font-weight:700;
+margin-bottom:30px;
+box-shadow:0 0 25px rgba(255,0,80,0.6);
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);}
+}
+
+.hero h1{
+font-size:120px;
+font-weight:800;
+line-height:1;
+background:linear-gradient(90deg,#ff0050,#00f2ea);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:28px;
+margin-top:25px;
+color:#d5d5d5;
+}
+
+.hero-buttons{
+margin-top:45px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:18px 35px;
+border-radius:18px;
+font-weight:700;
+font-size:18px;
+text-decoration:none;
+transition:0.25s;
+}
+
+.btn:hover{
+transform:translateY(-5px) scale(1.03);
+}
+
+.tiktok{
+background:linear-gradient(135deg,#ff0050,#00f2ea);
+color:white;
+box-shadow:0 0 30px rgba(255,0,80,0.4);
+}
+
+.discord{
+background:#5865F2;
+color:white;
+box-shadow:0 0 30px rgba(88,101,242,0.4);
+}
+
+.donate{
+background:#ffc107;
+color:black;
+box-shadow:0 0 30px rgba(255,193,7,0.4);
+}
+
+section{
+padding:90px 8%;
+}
+
+.section-title{
+text-align:center;
+font-size:58px;
+margin-bottom:55px;
+font-weight:800;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:30px;
+padding:35px;
+backdrop-filter:blur(10px);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 35px rgba(255,255,255,0.08);
+}
+
+.card h3{
+font-size:30px;
+margin-bottom:18px;
+}
+
+.card p{
+color:#cfcfcf;
+font-size:18px;
+line-height:1.7;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.stat{
+background:linear-gradient(145deg,#101010,#1a1a1a);
+padding:40px;
+border-radius:28px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.06);
+}
+
+.stat h2{
+font-size:55px;
+margin-bottom:10px;
+color:#00f2ea;
+}
+
+.stat span{
+font-size:20px;
+color:#d0d0d0;
+}
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+
+.about-box{
+background:rgba(255,255,255,0.04);
+padding:45px;
+border-radius:35px;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.about-box h2{
+font-size:52px;
+margin-bottom:25px;
+}
+
+.about-box p{
+font-size:20px;
+line-height:1.9;
+color:#d7d7d7;
+}
+
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-top:35px;
+}
+
+.feature{
+background:#111;
+padding:25px;
+border-radius:25px;
+text-align:center;
+}
+
+.feature h4{
+font-size:24px;
+margin-bottom:12px;
+}
+
+.feature p{
+color:#bdbdbd;
+}
+
+footer{
+padding:50px 20px;
+text-align:center;
+color:#888;
+border-top:1px solid rgba(255,255,255,0.08);
+}
+
+.particles{
+position:absolute;
+inset:0;
+overflow:hidden;
+z-index:1;
+}
+
+.particle{
+position:absolute;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+opacity:0.5;
+animation:float linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}to{transform:translateY(-10vh);}
+}
+
+@media(max-width:900px){
+
+.hero h1{
+font-size:70px;
+}
+
+.hero p{
+font-size:20px;
+}
+
+.about{
+grid-template-columns:1fr;
+}
+
+.section-title{
+font-size:40px;
+}
+
+nav ul{
+display:none;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">NOVIN98</div>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">O mnie</a></li>
+<li><a href="#live">Live</a></li>
+<li><a href="#community">Community</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="home">
+
+<div class="particles" id="particles"></div>
+
+<div class="hero-content">
+
+<div class="live">🔴 LIVE CODZIENNIE</div>
+
+<h1>NOVIN98</h1>
+
+<p>Oficjalna strona TikTok LIVE • Walki Klubów • Eventy • Donaty • Community</p>
+
+<div class="hero-buttons">
+
+<a class="btn tiktok" href="https://www.tiktok.com/@grzybairzfilut" target="_blank">
+🎵 TikTok
+</a>
+
+<a class="btn donate" href="https://tipply.pl/@novin98" target="_blank">
+💸 Donate
+</a>
+
+<a class="btn discord" href="https://discord.gg/JNHrahAgCX" target="_blank">
+💬 Discord
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<div class="about">
+
+<div class="about-box">
+<h2>🔥 O MNIE</h2>
+<p>
+Siema! Jestem NOVIN98 i prowadzę dynamiczne TikTok LIVE z walkami klubów, eventami oraz mocnym community. Na streamach znajdziesz ogrom emocji, ranking donate, top coins oraz świetną atmosferę.
+</p>
+</div>
+
+<div class="about-box">
+<h2>⚡ CO ROBIĘ?</h2>
+
+<div class="features">
+
+<div class="feature">
+<h4>⚽ Walki Klubów</h4>
+<p>Barcelona vs Real i wielkie pojedynki LIVE.</p>
+</div>
+
+<div class="feature">
+<h4>🎁 Donate</h4>
+<p>Top Donate i wsparcie od widzów.</p>
+</div>
+
+<div class="feature">
+<h4>🪙 Top Coins</h4>
+<p>Ranking najlepszych supporterów.</p>
+</div>
+
+<div class="feature">
+<h4>💬 Community</h4>
+<p>Aktywny Discord i codzienne live.</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="live">
+
+<h2 class="section-title">🏆 LIVE ZONE</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>👑 TOP DONATE</h3>
+<p>
+Najwięksi wspierający stream otrzymują wyróżnienia oraz specjalne miejsca na live.
+</p>
+</div>
+
+<div class="card">
+<h3>🪙 TOP COINS</h3>
+<p>
+System rankingowy dla najbardziej aktywnych widzów i supporterów.
+</p>
+</div>
+
+<div class="card">
+<h3>🔥 EVENTY LIVE</h3>
+<p>
+Regularne eventy, walki klubów i specjalne transmisje TikTok LIVE.
+</p>
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h2>24/7</h2>
+<span>Aktywne Community</span>
+</div>
+
+<div class="stat">
+<h2>LIVE</h2>
+<span>Codzienne Streamy</span>
+</div>
+
+<div class="stat">
+<h2>TOP</h2>
+<span>Największe Eventy</span>
+</div>
+
+</div>
+
+</section>
+
+<section id="community">
+
+<h2 class="section-title">🚀 DOŁĄCZ DO COMMUNITY</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>🎵 TikTok</h3>
+<p>
+Oglądaj live, eventy i wspieraj community.
+<br><br>
+<a class="btn tiktok" href="https://www.tiktok.com/@grzybairzfilut" target="_blank">Wejdź</a>
+</p>
+</div>
+
+<div class="card">
+<h3>💸 Donate</h3>
+<p>
+Wspieraj stream i pojawiaj się w rankingach TOP DONATE.
+<br><br>
+<a class="btn donate" href=https://tipply.pl/@novin98" target="_blank">Donate</a>
+</p>
+</div>
+
+<div class="card">
+<h3>💬 Discord</h3>
+<p>
+Dołącz do serwera i bądź częścią community NOVIN98.
+<br><br>
+<a class="btn discord" href="https://discord.gg/JNHrahAgCX" target="_blank">Discord</a>
+</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 NOVIN98 • Oficjalna Strona TikTok LIVE
+</footer>
+
+<script>
+
+for(let i=0;i<150;i++){
+
+let particle = document.createElement('div');
+particle.classList.add('particle');
+particle.style.left = Math.random()*100 + '%';
+particle.style.animationDuration = (Math.random()*10+5)+'s';
+particle.style.opacity = Math.random();
+particle.style.width = particle.style.height = (Math.random()*5+2)+'px';
+
+document.getElementById('particles').appendChild(particle);
+}
+
+</script>
+
+</body>
+</html>
